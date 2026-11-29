@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SQL 题目笔记：留存率、点击率等 SQL 题型的个人学习记录。"
+    />
+    <title>SQL 题目笔记</title>
+    <link rel="stylesheet" href="plain.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#retention" aria-label="SQL 题目笔记首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M8 10h24M8 20h17M8 30h11" />
+              <circle cx="31" cy="29" r="4" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SQL 题目笔记</strong>
+            <small>个人学习记录</small>
+          </span>
+        </a>
+
+        <nav class="type-nav" id="type-nav" aria-label="题型导航"></nav>
+
+        <div class="header-meta" aria-label="站点状态">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>个人学习记录</span>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-grid">
+            <div class="hero-intro">
+              <p class="eyebrow">个人 SQL 学习记录</p>
+              <h1 id="hero-title">SQL 题目笔记</h1>
+              <p class="hero-description">
+                按题型整理 SQL 题目、解题思路和答案，方便日常练习与复习。
+              </p>
+              <a class="primary-button" href="#question-list">
+                查看题目
+              </a>
+            </div>
+
+            <aside class="hero-note" aria-label="学习原则">
+              <div class="note-heading">
+                <span>NOTE / 01</span>
+                <span>学习原则</span>
+              </div>
+              <blockquote>
+                “先明确统计口径，<br />
+                再拆解时间窗口。”
+              </blockquote>
+              <p>
+                留存率关注「谁在什么时间回来」；点击率关注「谁看到了，谁又点击了」。
+                定义清楚，SQL 只是表达方式。
+              </p>
+              <span class="note-signature">— SQL Notes</span>
+            </aside>
+          </div>
+
+          <div class="hero-stats" aria-label="题库概览">
+            <div class="stat-item">
+              <strong data-total-categories>0</strong>
+              <span>种题型</span>
+            </div>
+            <div class="stat-item">
+              <strong data-total-questions>0</strong>
+              <span>道题目</span>
+            </div>
+            <div class="stat-item stat-item-wide">
+              <span class="stat-label">持续更新</span>
+              <span class="stat-line" aria-hidden="true"></span>
+              <span>持续记录，逐步补充。</span>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="workspace"
+          id="question-list"
+          aria-labelledby="category-title"
+        >
+          <div class="workspace-heading">
+            <div class="breadcrumb" aria-label="面包屑">
+              <span>题库</span>
+              <span aria-hidden="true">/</span>
+              <span id="current-crumb">留存率</span>
+            </div>
+
+            <div class="category-heading">
+              <div class="category-copy">
+                <span class="category-label" id="category-label">RETENTION</span>
+                <h2 id="category-title">留存率</h2>
+                <p id="category-description"></p>
+              </div>
+              <div class="category-actions">
+                <button
+                  class="button button-secondary"
+                  id="edit-category-button"
+                  type="button"
+                >
+                  编辑题型
+                </button>
+                <button
+                  class="button button-secondary"
+                  id="add-category-button"
+                  type="button"
+                >
+                  新增题型
+                </button>
+                <button
+                  class="button button-secondary"
+                  id="export-data-button"
+                  type="button"
+                >
+                  导出 questions.js
+                </button>
+                <button
+                  class="button button-primary"
+                  id="add-question-button"
+                  type="button"
+                >
+                  添加题目
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box" for="question-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="m16 16 4 4"></path>
+              </svg>
+              <input
+                id="question-search"
+                type="search"
+                placeholder="搜索题目、关键词或标签"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="filter-group" aria-label="按难度筛选">
+              <button
+                class="filter-button is-active"
+                type="button"
+                data-level="all"
+                aria-pressed="true"
+              >
+                全部
+              </button>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <p id="result-summary" aria-live="polite"></p>
+            <button class="text-button" id="clear-search" type="button" hidden>
+              清除筛选
+            </button>
+          </div>
+
+          <div class="question-list" id="question-list-inner"></div>
+        </section>
+
+        <aside class="future-note">
+          <span class="future-index">NEXT / 03</span>
+          <div>
+            <h2>题库还会继续生长。</h2>
+            <p>
+              后续可以沿用现有结构增加转化率、复购率、排名、窗口函数等题型。
+              新题型会自动出现在顶部导航中。
+            </p>
+          </div>
+          <span class="future-symbol" aria-hidden="true">SQL + ∞</span>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <p>SQL 题目笔记 · 个人学习记录</p>
+        <p>数据修改于 <span id="last-updated">—</span></p>
+      </footer>
+    </div>
+
+    <dialog
+      class="editor-dialog"
+      id="question-dialog"
+      aria-labelledby="question-dialog-title"
+    >
+      <form class="editor-form" id="question-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="question-dialog-title">添加题目</h2>
+            <p>题目、思路和答案会显示在对应的题型下。</p>
+          </div>
+          <button
+            class="dialog-close"
+            type="button"
+            data-close-dialog
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            <span>所属题型</span>
+            <select id="question-category-field" required></select>
+          </label>
+          <label class="form-field">
+            <span>难度</span>
+            <select id="question-difficulty-field">
+              <option value="基础">基础</option>
+              <option value="进阶">进阶</option>
+              <option value="挑战">挑战</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>题目名称</span>
+          <input
+            id="question-title-field"
+            type="text"
+            maxlength="80"
+            placeholder="例如：计算用户次日留存率"
+            required
+          />
+        </label>
+
+        <label class="form-field">
+          <span>题目文字说明</span>
+          <textarea
+            id="question-prompt-field"
+            rows="4"
+            placeholder="可以填写题目要求；表格数据可直接粘贴为图片"
+          ></textarea>
+        </label>
+
+        <div class="form-field">
+          <span>题目图片（可选）</span>
+          <div class="image-paste-zone" id="image-paste-zone" tabindex="0">
+            <input
+              id="question-image-field"
+              type="file"
+              accept="image/*"
+              hidden
+            />
+            <button
+              class="button button-secondary"
+              id="choose-image-button"
+              type="button"
+            >
+              选择图片
+            </button>
+            <span>也可以直接按 Ctrl+V 粘贴截图</span>
+          </div>
+          <div class="image-preview" id="question-image-preview" hidden>
+            <img id="question-image-preview-img" alt="题目图片预览" />
+            <button
+              class="button button-secondary"
+              id="remove-image-button"
+              type="button"
+            >
+              移除图片
+            </button>
+          </div>
+        </div>
+
+        <label class="form-field">
+          <span>思路</span>
+          <textarea
+            id="question-thinking-field"
+            rows="4"
+            placeholder="记录统计口径、拆解步骤或易错点"
+            required
+          ></textarea>
+        </label>
+
+        <label class="form-field">
+          <span>答案</span>
+          <textarea
+            class="code-input"
+            id="question-answer-field"
+            rows="9"
+            placeholder="在这里填写 SQL 答案"
+            spellcheck="false"
+            required
+          ></textarea>
+        </label>
+
+        <label class="form-field">
+          <span>标签（可选，用逗号分隔）</span>
+          <input
+            id="question-tags-field"
+            type="text"
+            placeholder="例如：多表连接, 聚合"
+          />
+        </label>
+
+        <div class="dialog-actions">
+          <span class="storage-hint">内容保存在当前浏览器中</span>
+          <div>
+            <button
+              class="button button-secondary"
+              type="button"
+              data-close-dialog
+            >
+              取消
+            </button>
+            <button class="button button-primary" type="submit">
+              保存题目
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      class="editor-dialog editor-dialog-small"
+      id="category-dialog"
+      aria-labelledby="category-dialog-title"
+    >
+      <form class="editor-form" id="category-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="category-dialog-title">新增题型</h2>
+            <p>题型会显示在页面顶部的导航栏中。</p>
+          </div>
+          <button
+            class="dialog-close"
+            type="button"
+            data-close-dialog
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+
+        <label class="form-field">
+          <span>题型名称</span>
+          <input
+            id="category-name-field"
+            type="text"
+            maxlength="24"
+            placeholder="例如：多表联合"
+            required
+          />
+        </label>
+
+        <label class="form-field">
+          <span>题型说明（可选）</span>
+          <textarea
+            id="category-description-field"
+            rows="4"
+            placeholder="简单说明这个题型主要记录什么内容"
+          ></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <span class="storage-hint">内容保存在当前浏览器中</span>
+          <div>
+            <button
+              class="button button-secondary"
+              type="button"
+              data-close-dialog
+            >
+              取消
+            </button>
+            <button class="button button-primary" type="submit">
+              保存题型
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      已复制到剪贴板
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
